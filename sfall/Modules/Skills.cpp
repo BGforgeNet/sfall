@@ -1,6 +1,6 @@
 /*
  *    sfall
- *    Copyright (C) 2008-2026  The sfall team
+ *    Copyright (C) 2008-2027  The sfall team
  *
  *    This program is free software: you can redistribute it and/or modify
  *    it under the terms of the GNU General Public License as published by
@@ -342,6 +342,10 @@ void Skills::init() {
 	// Weapon Flags:
 	// 0x00000400 - Energy Weapon (forces weapon to use Energy Weapons skill)
 	HookCall(0x47831E, item_w_skill_hook);
+
+	// Change critter_mod_skill function to round half away from zero instead of toward zero
+	// eax, edx, ebx - the absolute value of edi (amount)
+	SafeWrite32(0x45B906, 0xE8D14090); // sub eax, edx; sar eax, 1 > inc eax; shr eax, 1
 
 	LoadGameHook::OnGameReset() += ResetOnGameLoad;
 
